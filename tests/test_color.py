@@ -1,3 +1,4 @@
+from rich._palettes import EIGHT_BIT_PALETTE
 from rich.color import (
     blend_rgb,
     parse_rgb_hex,
@@ -140,6 +141,10 @@ def test_downgrade() -> None:
         "#404142", ColorType.EIGHT_BIT, 237, None
     )
 
+    assert Color.parse("#5f5f5f").downgrade(ColorSystem.EIGHT_BIT) == Color(
+        "#5f5f5f", ColorType.EIGHT_BIT, 59, None
+    )
+
     assert Color.parse("#ff0000").downgrade(ColorSystem.EIGHT_BIT) == Color(
         "#ff0000", ColorType.EIGHT_BIT, 196, None
     )
@@ -175,6 +180,14 @@ def test_downgrade() -> None:
     assert Color.parse("#00ff00").downgrade(ColorSystem.STANDARD) == Color(
         "#00ff00", ColorType.STANDARD, 2, None
     )
+
+
+def test_downgrade_eight_bit_exact_match() -> None:
+    for index in range(16, 256):
+        color = Color.from_triplet(EIGHT_BIT_PALETTE[index])
+        assert color.downgrade(ColorSystem.EIGHT_BIT) == Color(
+            color.name, ColorType.EIGHT_BIT, index, None
+        )
 
 
 def test_parse_rgb_hex() -> None:
